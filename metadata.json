@@ -1,0 +1,6 @@
+{
+  "name": "AccessCheck – Website Accessibility Checker",
+  "description": "AccessCheck helps website owners and developers identify common accessibility problems and understand how to fix them against WCAG standards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
