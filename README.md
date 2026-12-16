@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AccessCheck – Website Accessibility Checker
 
 AccessCheck is a web-based tool that helps website owners and developers identify common accessibility issues on publicly accessible websites.
@@ -49,3 +50,7 @@ AccessCheck organizes findings into five categories:
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd YOUR_PROJECT_FOLDER
+=======
+# AccessCheck
+A web-based website accessibility checker using axe-core.
+>>>>>>> 87295e76a9983fa37af47ec639109501a5f1a81f
