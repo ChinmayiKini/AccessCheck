@@ -2,14 +2,32 @@
 
 import express from 'express';
 import { chromium } from 'playwright';
+import cors from 'cors';
 import AxeBuilder from '@axe-core/playwright';
 import dns from 'node:dns/promises';
 import net from 'node:net';
 
 const app = express();
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  process.env.FRONTEND_ORIGIN,
+].filter((origin): origin is string => Boolean(origin));
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+}));
+
 app.use(express.json({ limit: '10kb' }));
 
-const PORT = 4000;
+const PORT = Number(process.env.PORT) || 4000;
 
 function isPrivateIPv4(ip: string): boolean {
   const parts = ip.split('.').map(Number);
@@ -194,6 +212,6 @@ app.post('/api/scan', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`AccessCheck backend running at http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`AccessCheck backend running on port ${PORT}`);
 });

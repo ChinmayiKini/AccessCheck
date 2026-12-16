@@ -296,7 +296,9 @@ export class AxeBackendScanner implements AccessibilityScannerProvider {
   public readonly mode = 'axe-backend' as const;
   private readonly endpoint: string;
 
-  constructor(endpoint = '/api/scan') {
+ constructor(
+  endpoint = `${import.meta.env.VITE_API_BASE_URL || ''}/api/scan`
+) {
     this.endpoint = endpoint;
   }
 
