@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # AccessCheck – Website Accessibility Checker
 
 AccessCheck is a web-based tool that helps website owners and developers identify common accessibility issues on publicly accessible websites.
