@@ -115,14 +115,31 @@ async function validatePublicUrl(value: unknown): Promise<URL> {
 
   return url;
 }
-
+let scanInProgress = false;
 app.post('/api/scan', async (req, res) => {
   let browser;
+
+  if (scanInProgress) {
+    return res.status(429).json({
+      error: 'Another scan is currently running. Please try again shortly.',
+    });
+  }
+
+  scanInProgress = true;
 
   try {
     const url = await validatePublicUrl(req.body?.url);
 
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({
+  headless: true,
+  args: [
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--disable-gpu',
+    '--disable-extensions',
+    '--disable-background-networking',
+  ],
+});
 
     const context = await browser.newContext();
     const page = await context.newPage();
@@ -205,9 +222,13 @@ app.post('/api/scan', async (req, res) => {
 
     res.status(status).json({ error: message });
 
-  } finally {
-    if (browser) {
-      await browser.close();
+   } finally {
+    try {
+      if (browser) {
+        await browser.close();
+      }
+    } finally {
+      scanInProgress = false;
     }
   }
 });
