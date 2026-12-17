@@ -144,8 +144,17 @@ app.post('/api/scan', async (req, res) => {
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    page.setDefaultNavigationTimeout(30000);
+await page.route('**/*', (route) => {
+  const resourceType = route.request().resourceType();
 
+  if (['image', 'media', 'font'].includes(resourceType)) {
+    return route.abort();
+  }
+
+  return route.continue();
+});
+
+page.setDefaultNavigationTimeout(30000);
     await page.goto(url.toString(), {
       waitUntil: 'domcontentloaded',
       timeout: 30000,
